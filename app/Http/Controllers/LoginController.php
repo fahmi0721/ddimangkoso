@@ -27,7 +27,7 @@ class LoginController extends Controller
     public function logout(Request $request) {
         auth()->logout();
         $request->session()->invalidate();
-        return redirect('login');
+        return redirect()->route('form-login');
     }
 
     public function login(Request $request) {
@@ -51,7 +51,7 @@ class LoginController extends Controller
             if (!$login = auth()->attempt($credentials)) {
                 return response()->json(['status' => 'warning','messages' => 'Email atau password yang anda masukkan tidak benar!'], 401);
             }
-            return response()->json(['status'=>'success', 'messages'=>'Proses login yang kamu lakukan berhasil.'], 201);
+            return response()->json(['status'=>'success', 'messages'=>'Proses login berhasil.'], 201);
         } catch(QueryException $e) { 
             return response()->json(['status'=>'error','messages'=> $e->errorInfo ], 500);
         }  

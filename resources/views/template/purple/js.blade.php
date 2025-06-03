@@ -12,6 +12,7 @@
 <script src="{{ asset('template/purple/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js') }}"></script>
 <script src="{{ asset('template/purple/vendors/select2/select2.min.js') }}"></script>
 <script src="{{ asset('template/purple/vendors/chart.js/chart.umd.js') }}"></script>
+<script src="{{ asset('template/purple/vendors/tinymce/tinymce.min.js') }}"></script>
 <!-- End plugin js for this page -->
 <!-- inject:js -->
 <script src="{{ asset('template/purple/js/off-canvas.js') }}"></script>

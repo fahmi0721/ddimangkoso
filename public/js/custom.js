@@ -38,12 +38,56 @@ $(document).ready(function(){
     }) 
 })
 
+editor = function(id,document_base_url,external_filemanager_path,external_plugins,readonly){
+    tinymce.init({
+      selector: id,
+      readonly:readonly,
+      height: 500,
+      theme: 'silver',
+      plugins: [
+        'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+        'searchreplace wordcount visualblocks visualchars code fullscreen',
+        'insertdatetime media nonbreaking save table contextmenu directionality',
+        'emoticons template paste textcolor colorpicker textpattern imagetools codesample toc help responsivefilemanager'
+      ],
+
+      toolbar1: 'undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link',
+      toolbar2: 'print preview | forecolor backcolor emoticons | codesample help responsivefilemanager',
+      document_base_url:document_base_url,
+      external_filemanager_path: external_filemanager_path,     
+      filemanager_title: "File Manager",
+      filemanager_access_key: "", // opsional
+      external_plugins: { 
+        "filemanager": external_plugins
+        // "filemanager": "{{ asset('filemanager/plugin.min.js') }}"
+      },
+      templates: [{
+          title: 'Test template 1',
+          content: 'Test 1'
+        },
+        {
+          title: 'Test template 2',
+          content: 'Test 2'
+        }
+      ],
+      content_css: []
+    });
+}
 /**
  * SELECT2
  */
 
 select_option = function(id,placeholder){
     $(id).select2({
+        placeholder: placeholder,
+        allowClear: true,
+        autoClose: true
+    });
+}
+
+select_option_inmodal = function(id,placeholder,obj_modal){
+    $(id).select2({
+        dropdownParent: $(obj_modal),
         placeholder: placeholder,
         allowClear: true,
         autoClose: true
@@ -60,7 +104,11 @@ validasi_maksimal_karaker = function(obj){
     });
 }
 
-
+$.ajaxSetup({
+    headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+});
 /**
  * toast js
  * line 6 s.d 27
@@ -80,7 +128,7 @@ pesan_error = function(e,position='top-left'){
         info(title,pesan,icons,position);
     }else if(e.status == 500){
         icons = "error";
-        pesan = e.responseText;
+        pesan = e.responseJSON.message;
         title = "Error : "+e.status;
         info(title,pesan,icons,position);
     }

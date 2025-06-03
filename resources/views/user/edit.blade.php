@@ -1,5 +1,5 @@
 @extends("template.purple.index")
-@section("page-title", "EDIT DATA USER| MONITORING")
+@section("page-title", "IAI DDI MANGKOSO | UPDATE USERS")
 @section('custom_css')
 
 @endsection
@@ -12,8 +12,8 @@
     </h3>
     <nav aria-label="breadcrumb">
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('user') }}">User</a> </li>
-        <li class="breadcrumb-item active" aria-current="page">Edit </li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.users') }}">User</a> </li>
+        <li class="breadcrumb-item active" aria-current="page">Update </li>
     </ul>
     </nav>
 </div>
@@ -21,8 +21,8 @@
     <div class="col-md-8 grid-margin stretch-card">
         <div class="card">
             <div class="card-body">
-                <h4 class="card-title">Edit Data</h4>
-                <p class="card-description"> Edit data user </p>
+                <h4 class="card-title">Update Data</h4>
+                <p class="card-description"> Update data user </p>
                 <form class="forms-sample" id="form_data" action="javascript:void(0)" autocomplete="off">
                     @csrf
                     @method("put")
@@ -63,7 +63,7 @@
 
 
                     <button type="submit" class="btn btn-gradient-primary me-2" id='btn-submit'><i class="mdi mdi-content-save btn-icon-prepend"></i> Submit</button>
-                    <a href="{{ route('user') }}" class="btn btn-light"><i class="mdi mdi-reply btn-icon-prepend"></i> Kembali</a>
+                    <a href="{{ route('admin.users') }}" class="btn btn-light"><i class="mdi mdi-reply btn-icon-prepend"></i> Kembali</a>
                 </form>
             </div>
         </div>
@@ -96,7 +96,7 @@
         var iData = $("#form_data").serialize();
         $.ajax({
             type    : "POST",
-            url     : "{{ route('user.update') }}",
+            url     : "{{ route('admin.users.update') }}",
             data    : iData,
             chace   : false,
             beforeSend  : function (){
@@ -113,7 +113,7 @@
                     $("#btn-submit").html("<i class='mdi mdi-content-save btn-icon-prepend'></i> SUBMIT")
                     $("#btn-submit").prop("disabled",false);
                     setTimeout(() => {
-                        location.reload();
+                        window.location.href = result.redirect;
                     }, 2000);
                     
                 }

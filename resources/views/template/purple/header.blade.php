@@ -24,6 +24,6 @@
       <!-- Layout styles -->
       <link rel="stylesheet" href="{{ asset('template/purple/css/vertical-light/style.css') }}">
       <!-- End layout styles -->
-      <link rel="shortcut icon" href="{{ asset('images/favicon/favicon.ico') }}" />
+      <link rel="shortcut icon" href="{{ asset('images/logo.ico') }}" />
       @yield('custom_css')
   </head>

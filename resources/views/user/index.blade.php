@@ -1,5 +1,5 @@
 @extends("template.purple.index")
-@section("page-title", "DATA USER | MONITORING")
+@section("page-title", "IAI DDI MANGKOSO | USERS")
 @section("page-header")
 <div class="page-header">
     <h3 class="page-title">
@@ -19,7 +19,7 @@
 <div class="row">
     <div class='col-12'>
         <div class='pull-right' style='margin-bottom:5px'>
-            <a href="{{ route('user.form-tambah') }}" class="btn btn-gradient-info btn-icon-text" data-bs-toggle='tooltip' title='Tambah Data'>
+            <a href="{{ route('admin.users.create') }}" class="btn btn-gradient-info btn-icon-text" data-bs-toggle='tooltip' title='Tambah Data'>
                 <i class="mdi mdi-plus-box btn-icon-prepend"></i>
                 <span> Tambah</span>
             </a>
@@ -56,58 +56,7 @@
 
 @section('script')
 <script>
-    function delete_data(id) {
-        swal({
-            title 	: 'Konfirmasi Hapus!',
-            text  	: "apakah anda yakin ingin menghapus data ini?",
-            icon 	: 'info',
-            showCancelButton: true,
-            confirmButtonColor: '#3f51b5',
-            dangerMode: false,
-            showLoaderOnConfirm :true,
-            buttons: {
-                cancel: {
-                    text: "Tidak",
-                    value: null,
-                    visible: true,
-                    className: "btn btn-danger",
-                    closeModal: true,
-                },
-                confirm: {
-                    text: "Ya",
-                    value: true,
-                    visible: true,
-                    className: "btn btn-primary",
-                    closeModal: true
-                }
-            }
-        }).then((isConfirm) => {
-            if (isConfirm) {
-                $.ajax({
-                    type	: "DELETE",
-                    dataType: "json",
-                    url		: "{{ route('user.delete') }}?id="+id,
-                    data	: "_method=DELETE&_token={{ csrf_token() }}",
-                    success	:function(result) {
-                        if(result.status == "success"){
-                            position = "bottom-left";
-                            icons = result.status;
-                            pesan = result.messages;
-                            title = "Deleted!";
-                            info(title,pesan,icons,position);
-                            $("#btn-submit").html("<i class='mdi mdi-content-save btn-icon-prepend'></i> SUBMIT")
-                            $("#btn-submit").prop("disabled",false);
-                            $('#data').DataTable().ajax.reload();
-                            
-                        }
-                    },
-                    error: function(e){
-                        pesan_error(e,'bottom-left');
-                    }
-                });
-            }
-        });
-    }
+    
 
     
     $(function() {
@@ -115,7 +64,7 @@
             processing: true,
             responsive: true,
             serverSide: true,
-            ajax: "{{ route('user') }}",
+            ajax: "{{ route('admin.users') }}",
             columns: [
                 { data: 'id', className: "text-center", "orderable": false, 'searchable':false, render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
@@ -124,7 +73,7 @@
                 { data: 'email', name: 'email'},
                 { data: 'level', name: 'level'},
                 { data: 'id', name: 'aksi',"orderable": false, className: "text-center", 'searchable':false, render: function (data, type, row, meta) {
-                    let aksi = "<a class='badge badge-pill badge-primary' data-bs-toggle='tooltip' href='{{ route('user.form-edit') }}?id="+row.id+"' title='Edit Data'><i class='mdi mdi-tooltip-edit'></i></a> <a class='badge badge-pill badge-danger' data-bs-toggle='tooltip' onclick=\"delete_data('"+row.id+"')\" title='Hapus Data'><i class='fa fa-trash'></i></a>";
+                    let aksi = "<a class='badge badge-pill badge-primary' data-bs-toggle='tooltip' href='{{ route('admin.users.view') }}?id="+row.id+"' title='View Data'><i class='fa fa-search'></i></a>";
                     
                     return aksi;
                 }},

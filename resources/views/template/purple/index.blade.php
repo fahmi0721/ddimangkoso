@@ -16,7 +16,7 @@
                 <!-- partial:../../partials/_footer.html -->
                 <footer class="footer">
                     <div class="d-sm-flex justify-content-center justify-content-sm-between">
-                    <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2024 <a href="https://intansejahterautama.co.id/" target="_blank">PT Intan Sejahtera Utama</a>. All rights reserved.</span>
+                    <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025 <a href="https://intansejahterautama.co.id/" target="_blank">Institut Agama Islam DDI Mangkoso</a>. All rights reserved.</span>
                     <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Departamen IT </span>
                     </div>
                 </footer>

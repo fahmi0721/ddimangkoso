@@ -1,5 +1,5 @@
 @extends("template.purple.index")
-@section("page-title", "TAMBAH DATA USER| MONITORING")
+@section("page-title", "IAI DDI MANGKOSO | CREATE USERS")
 @section('custom_css')
 
 @endsection
@@ -15,13 +15,13 @@
         <!-- <li class="breadcrumb-item active" aria-current="page">
         <span></span>Overview <i class="mdi mdi-alert-circle-outline icon-sm text-primary align-middle"></i>
         </li> -->
-        <li class="breadcrumb-item"><a href="{{ route('user') }}">User</a> </li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.users') }}">User</a> </li>
         <li class="breadcrumb-item active" aria-current="page">Tambah </li>
     </ul>
     </nav>
 </div>
 <div class="row">
-    <div class="col-md-8 grid-margin stretch-card">
+    <div class="col-md-12 grid-margin stretch-card">
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Tambah Data</h4>
@@ -60,7 +60,7 @@
 
 
                     <button type="submit" class="btn btn-gradient-primary me-2" id='btn-submit'><i class="mdi mdi-content-save btn-icon-prepend"></i> Submit</button>
-                    <a href="{{ route('user') }}" class="btn btn-light"><i class="mdi mdi-reply btn-icon-prepend"></i> Kembali</a>
+                    <a href="{{ route('admin.users') }}" class="btn btn-light"><i class="mdi mdi-reply btn-icon-prepend"></i> Kembali</a>
                 </form>
             </div>
         </div>
@@ -83,7 +83,7 @@
         var iData = $("#form_data").serialize();
         $.ajax({
             type    : "POST",
-            url     : "{{ route('user.save') }}",
+            url     : "{{ route('admin.users.save') }}",
             data    : iData,
             chace   : false,
             beforeSend  : function (){
@@ -100,7 +100,7 @@
                     $("#btn-submit").html("<i class='mdi mdi-content-save btn-icon-prepend'></i> SUBMIT")
                     $("#btn-submit").prop("disabled",false);
                     setTimeout(() => {
-                        location.reload();
+                        window.location.href = result.redirect;
                     }, 2000);
                     
                 }

@@ -14,7 +14,7 @@ class AdminSeeder extends Seeder
     {
         $admin = new User();
         $admin->nama = "Fahmi Idrus";
-        $admin->email = "fahmi@intansejahterautama.co.id";
+        $admin->email = "fahmi@mst.co.id";
         $admin->password = \Hash::make("Bacondeng@07");
         $admin->save();
         $this->command->info("Data user administrator Berhasil dibuat");
