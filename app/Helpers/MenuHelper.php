@@ -38,9 +38,13 @@ class MenuHelper
         return DB::table('tb_akademik')->select("kategori")->distinct()->count();
     }
 
-    public static function kemahasiswaans()
+    public static function kemahasiswaans($flag=null)
     {
-        return DB::table('tb_kemahasiswaan')->select("kategori")->distinct()->get();
+        return DB::table('tb_kemahasiswaan')
+        ->select("kategori")
+        ->whereIn('flag', ['all', $flag])
+        ->distinct()
+        ->get();
     }
 
     public static function kemahasiswaan_cek()

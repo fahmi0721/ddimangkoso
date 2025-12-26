@@ -60,30 +60,36 @@
 </div>
 <div class="single-sidebar-widget most-popular-widget">
 	<h6 class="title">E-JURNAL</h6>
+	@if(config('app.site_flag') == "tarbiyah")
 	<div class="single-list flex-row d-flex">
 	    <div class="thumb">
 		    <span class="fa fa-tags"></span>
 	    </div>
 	    <div class="details"><a target='_blank' href="{{ route('e_jurnal',['jurnal_id'=>'MA==', 'jurnal_name' => 'e-jurnal-pai']) }}"><h6>Pendidikan Agama Islam</h6></a></div>
 	</div>
+	@endif
 	<div class="single-list flex-row d-flex">
 	    <div class="thumb">
 		    <span class="fa fa-tags"></span>
 	    </div>
 	    <div class="details"><a target='_blank' href="{{ route('e_jurnal',['jurnal_id'=>'MQ==', 'jurnal_name' => 'e-jurnal-as']) }}"><h6>AS</h6></a></div>
 	</div>
+	@if(config('app.site_flag') == "tarbiyah")
 	<div class="single-list flex-row d-flex">
 	    <div class="thumb">
 		    <span class="fa fa-tags"></span>
 	    </div>
 	    <div class="details"><a target='_blank' href="{{ route('e_jurnal',['jurnal_id'=>'Mg==', 'jurnal_name' => 'e-jurnal-pba']) }}"><h6>Pendidikan Bahasa Arab</h6></a></div>
 	</div>
+	@endif
+	@if(config('app.site_flag') == "syariah")
 	<div class="single-list flex-row d-flex">
 	    <div class="thumb">
 		    <span class="fa fa-tags"></span>
 	    </div>
 	    <div class="details"><a target='_blank' href="{{ route('e_jurnal',['jurnal_id'=>'Mw==', 'jurnal_name' => 'e-jurnal-ekonomi-syariah']) }}"><h6>Ekonomi Syariah</h6></a></div>
 	</div>
+	@endif
 	<div class="single-list flex-row d-flex">
 	    <div class="thumb">
 		    <span class="fa fa-tags"></span>

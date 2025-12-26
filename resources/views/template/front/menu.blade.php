@@ -23,22 +23,13 @@
 				</li>
 				@endif
 				@if(\App\Helpers\MenuHelper::program_studi_cek())
-				@php
-				$data_fakultas = ['tarbiyah' => "Tarbiyah","syariah" => "Syariah"];
-				@endphp
-				<li class="menu-has-children"><a href="">Fakultas</a>
+				<li class="menu-has-children"><a href="">Prodi</a>
 					<ul>
-					    
-						@foreach(\App\Helpers\MenuHelper::fakultas() as $fakultas)
-						    <li class="menu-has-children"><a href="#">{{ $data_fakultas[$fakultas->fakultas] }}</a>
-						        <ul>
-						            @foreach(\App\Helpers\MenuHelper::program_studis($fakultas->fakultas) as $program_studi)
-						                @php $program_studi_id = base64_encode($program_studi->kategori); @endphp
-                						<li><a href="{{ route('program_studi',['id' => $program_studi_id]) }}">{{ $program_studi->kategori }}</a></li>
-                					@endforeach
-						        </ul>
-						    </li>
+						@foreach(\App\Helpers\MenuHelper::program_studis(config('app.site_flag')) as $program_studi)
+							@php $program_studi_id = base64_encode($program_studi->kategori); @endphp
+							<li><a href="{{ route('program_studi',['id' => $program_studi_id]) }}">{{ $program_studi->kategori }}</a></li>
 						@endforeach
+						        
 						
 					</ul>
 				</li>
@@ -57,19 +48,22 @@
 				@if(\App\Helpers\MenuHelper::kemahasiswaan_cek())
 				<li class="menu-has-children"><a href="">Kemahasiswaan</a>
 					<ul>
-						@foreach(\App\Helpers\MenuHelper::kemahasiswaans() as $kemahasiswaan)
+						@foreach(\App\Helpers\MenuHelper::kemahasiswaans(config('app.site_flag')) as $kemahasiswaan)
 						@php $kemahasiswaan_id = base64_encode($kemahasiswaan->kategori); @endphp
 						<li><a href="{{ route('kemahasiswaan',['id' => $kemahasiswaan_id]) }}">{{ $kemahasiswaan->kategori }}</a></li>
 						@endforeach
 					</ul>
 				</li>
 				@endif
-				@if(\App\Helpers\MenuHelper::lembaga_cek(config('app.site_flag')))
-				@php 
-					$lembaga = \App\Helpers\MenuHelper::lembaga_kategori(config('app.site_flag'));
-					$lembaga_id = base64_encode($lembaga->kategori);
-				@endphp
-				<li><a href="{{ route('lembaga',['id' => $lembaga_id]) }}">Tentang Kami</a></li>
+				@if(\App\Helpers\MenuHelper::lembaga_cek())
+				<li class="menu-has-children"><a href="">Lembaga</a>
+					<ul>
+						@foreach(\App\Helpers\MenuHelper::lembagas() as $lembaga)
+						@php $lembaga_id = base64_encode($lembaga->kategori); @endphp
+						<li><a href="{{ route('lembaga',['id' => $lembaga_id]) }}">{{ $lembaga->kategori }}</a></li>
+						@endforeach
+					</ul>
+				</li>
 				@endif
 				
 

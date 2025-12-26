@@ -23,22 +23,13 @@
 				</li>
 				<?php endif; ?>
 				<?php if(\App\Helpers\MenuHelper::program_studi_cek()): ?>
-				<?php
-				$data_fakultas = ['tarbiyah' => "Tarbiyah","syariah" => "Syariah"];
-				?>
-				<li class="menu-has-children"><a href="">Fakultas</a>
+				<li class="menu-has-children"><a href="">Prodi</a>
 					<ul>
-					    
-						<?php $__currentLoopData = \App\Helpers\MenuHelper::fakultas(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $fakultas): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						    <li class="menu-has-children"><a href="#"><?php echo e($data_fakultas[$fakultas->fakultas]); ?></a>
-						        <ul>
-						            <?php $__currentLoopData = \App\Helpers\MenuHelper::program_studis($fakultas->fakultas); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $program_studi): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						                <?php $program_studi_id = base64_encode($program_studi->kategori); ?>
-                						<li><a href="<?php echo e(route('program_studi',['id' => $program_studi_id])); ?>"><?php echo e($program_studi->kategori); ?></a></li>
-                					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-						        </ul>
-						    </li>
+						<?php $__currentLoopData = \App\Helpers\MenuHelper::program_studis(config('app.site_flag')); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $program_studi): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<?php $program_studi_id = base64_encode($program_studi->kategori); ?>
+							<li><a href="<?php echo e(route('program_studi',['id' => $program_studi_id])); ?>"><?php echo e($program_studi->kategori); ?></a></li>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						        
 						
 					</ul>
 				</li>
@@ -57,19 +48,22 @@
 				<?php if(\App\Helpers\MenuHelper::kemahasiswaan_cek()): ?>
 				<li class="menu-has-children"><a href="">Kemahasiswaan</a>
 					<ul>
-						<?php $__currentLoopData = \App\Helpers\MenuHelper::kemahasiswaans(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kemahasiswaan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<?php $__currentLoopData = \App\Helpers\MenuHelper::kemahasiswaans(config('app.site_flag')); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kemahasiswaan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<?php $kemahasiswaan_id = base64_encode($kemahasiswaan->kategori); ?>
 						<li><a href="<?php echo e(route('kemahasiswaan',['id' => $kemahasiswaan_id])); ?>"><?php echo e($kemahasiswaan->kategori); ?></a></li>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</ul>
 				</li>
 				<?php endif; ?>
-				<?php if(\App\Helpers\MenuHelper::lembaga_cek(config('app.site_flag'))): ?>
-				<?php 
-					$lembaga = \App\Helpers\MenuHelper::lembaga_kategori(config('app.site_flag'));
-					$lembaga_id = base64_encode($lembaga->kategori);
-				?>
-				<li><a href="<?php echo e(route('lembaga',['id' => $lembaga_id])); ?>">Tentang Kami</a></li>
+				<?php if(\App\Helpers\MenuHelper::lembaga_cek()): ?>
+				<li class="menu-has-children"><a href="">Lembaga</a>
+					<ul>
+						<?php $__currentLoopData = \App\Helpers\MenuHelper::lembagas(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $lembaga): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<?php $lembaga_id = base64_encode($lembaga->kategori); ?>
+						<li><a href="<?php echo e(route('lembaga',['id' => $lembaga_id])); ?>"><?php echo e($lembaga->kategori); ?></a></li>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</ul>
+				</li>
 				<?php endif; ?>
 				
 
